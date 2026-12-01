@@ -13,6 +13,7 @@ from sqlalchemy import (
     Numeric,
     String,
     func,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -30,11 +31,13 @@ class Usr(Bs):
     ref_by: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("usr.id", ondelete="SET NULL"))
     bal: Mapped[Decimal] = mapped_column(Numeric(10, 2), server_default="0")
     bn: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    tr: Mapped[bool] = mapped_column(Boolean, server_default="false")
     cr: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
 class Plan(Bs):
     __tablename__ = "plan"
+    __table_args__ = (Index("ux_plan_tr", "tr", unique=True, postgresql_where=text("tr")),)
 
     id: Mapped[int] = mapped_column(BigInteger, Identity(always=False), primary_key=True)
     nm: Mapped[str] = mapped_column(String(64))
@@ -45,6 +48,7 @@ class Plan(Bs):
     pr_usdt: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     pr_star: Mapped[int] = mapped_column(Integer)
     act: Mapped[bool] = mapped_column(Boolean, server_default="true")
+    tr: Mapped[bool] = mapped_column(Boolean, server_default="false")
 
 
 class Sub(Bs):

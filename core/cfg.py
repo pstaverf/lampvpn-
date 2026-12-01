@@ -40,19 +40,14 @@ class St(BaseSettings):
     mz_url: str = "http://marzban:8000"
     mz_user: str = "admin"
     mz_pass: str = ""
-    mz_inbound: str = "vless-reality"
-    mz_hy2: str = "hy2"
+    mz_proxies: str = "vless"
+    mz_inbounds: str = ""
     mz_flow: str = "xtls-rprx-vision"
     mz_sub_host: str = "sub.lampvpn.example"
     mz_sub_path: str = "/sub"
     mz_timeout: int = 15
     mz_retry: int = 3
     mz_node_max: int = 350
-
-    yk_shop: str = ""
-    yk_key: str = ""
-    yk_return: str = "https://t.me/lampvpn_bot"
-    yk_vat: int = 1
 
     cp_token: str = ""
     cp_api: str = "https://pay.crypt.bot/api"
