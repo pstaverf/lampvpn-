@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+.venv
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+webapp/
+deploy/marzban/
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore

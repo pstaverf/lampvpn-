@@ -4,7 +4,8 @@ import { defineConfig, loadEnv } from "vite"
 export default defineConfig(({ mode }) => {
   const e = loadEnv(mode, process.cwd(), "")
   return {
-    base: "./",
+    // served from /app/ on the main domain (see deploy/nginx.conf.example)
+    base: "/app/",
     plugins: [react()],
     server: {
       host: "0.0.0.0",

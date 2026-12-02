@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 node_modules/
 dist/
+deploy/marzban/db.sqlite3*
+deploy/marzban/*.log
