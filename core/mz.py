@@ -99,6 +99,9 @@ class Mz:
         r = await self.rq("PUT", f"/api/user/{un}", json=b)
         return r.json()
 
+    async def ru(self, un: str) -> None:
+        await self.rq("POST", f"/api/user/{un}/reset")
+
     async def du(self, un: str) -> None:
         try:
             await self.rq("DELETE", f"/api/user/{un}")
